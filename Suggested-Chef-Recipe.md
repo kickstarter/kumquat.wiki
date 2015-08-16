@@ -27,21 +27,13 @@ apt_repository "r-base" do
   action :add
 end
 
-package "openjdk-6-jdk"
 package "r-base"
 
-r_packages = %w(ggplot2 hwriter reshape plyr knitr RJDBC)
+r_packages = %w(ggplot2 plyr knitr)
 r_packages.each do |pkg|
   bash "r_install_#{pkg}" do
     creates "/usr/local/lib/R/site-library/#{pkg}"
     code %Q{ Rscript -e "install.packages('#{pkg}', repos='http://cran.us.r-project.org')"}
   end
-end
-
-# Special Redshift section:
-cookbook_file "/usr/src/redshift-r-0.4.tar.gz"
-bash "r_install_redshift_connector" do
-  creates "/usr/local/lib/R/site-library/redshift"
-  code %Q{ Rscript -e "install.packages('/usr/src/redshift-r-0.4.tar.gz', dependencies = T, repos = NULL, type = 'source')" }
 end
 ```
